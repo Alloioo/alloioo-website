@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeading from "../components/PageHeading.astro";
+import ServiceList from "../components/ServiceList.astro";
+import { buildServices, learnServices } from "../data/site";
+---
+<Base title="Services | Alloioo" description="Websites, software and technology solutions for your business, and practical training in digital, communication and soft skills.">
+  <PageHeading title="We build with you, and we teach you" lead="Pick one or both. Every project and every class starts with a conversation about what you need." />
+
+  <section class="section" id="build">
+    <div class="wrap columns">
+      <div class="stack stack--tight">
+        <h2>Build with us</h2>
+        <p>Tools for your business, made to be simple to use and easy to look after.</p>
+        <picture class="services__picture"><source media="(min-width: 500px)" srcset="/images/pic-website-sm.svg" width="440" height="280" /><img src="/images/pic-website-m.svg" alt="" width="350" height="220" /></picture>
+      </div>
+      <div class="stack">
+        <ServiceList items={buildServices} />
+        <a class="button" href="/contact/">Start a project</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="learn">
+    <div class="wrap columns">
+      <div class="stack stack--tight">
+        <h2>Learn with us</h2>
+        <p>Practical skills for school, work and business, for individuals and for teams.</p>
+        <picture class="services__picture"><source media="(min-width: 500px)" srcset="/images/pic-learning-sm.svg" width="440" height="280" /><img src="/images/pic-learning-m.svg" alt="" width="350" height="220" loading="lazy" /></picture>
+      </div>
+      <div class="stack">
+        <ServiceList items={learnServices} />
+        <a class="button" href="/contact/?need=training">Ask about training</a>
+      </div>
+    </div>
+  </section>
+</Base>

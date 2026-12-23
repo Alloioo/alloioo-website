@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Photo from "../components/Photo.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import { contact, needs } from "../data/site";
+---
+<Base title="Contact us | Alloioo" description="Ask a question, book a class or start a project. Call, WhatsApp or email Alloioo in Malawi." cta={false}>
+  <PageHeading title="Talk to us" lead="Ask a question, book a class or start a project." />
+
+  <section class="contact">
+    <div class="wrap contact__row">
+      <form class="form" id="message" action={`mailto:${contact.email}`} method="post" enctype="text/plain" data-whatsapp={contact.whatsapp} data-email={contact.email}>
+        <h2>Send a message</h2>
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="First name and surname" maxlength="100" required /></div>
+        <div class="field"><label for="reply">Phone or email</label><input id="reply" name="reply" placeholder="So we can reply to you" maxlength="120" required /></div>
+        <div class="field">
+          <label for="need">What do you need?</label>
+          <select id="need" name="need" required>
+            <option value="">Choose one</option>
+            {needs.map((n) => <option value={n.value}>{n.label}</option>)}
+          </select>
+        </div>
+        <div class="field"><label for="text">Message</label><textarea id="text" name="message" placeholder="Tell us a little about it" maxlength="1500" required></textarea></div>
+        <button class="button" type="submit">Send message</button>
+        <p class="form__note">This opens WhatsApp with your message ready to send. No WhatsApp? <button class="link form__email" type="button">Send it by email</button></p>
+        <p class="form__status" role="status"></p>
+      </form>
+
+      <div class="details">
+        <h2>Contact details</h2>
+        <dl>
+          <div><dt>Call or WhatsApp</dt><dd><a href={`tel:${contact.phoneLink}`}>{contact.phone}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+          <div><dt>Location</dt><dd>{contact.location}</dd></div>
+        </dl>
+        <div class="details__social"><p>Social media</p><SocialLinks /></div>
+      </div>
+    </div>
+    <div class="wrap"><Photo alt="Map" label="Map goes here" class="photo--map" /></div>
+  </section>
+
+  <section class="partner">
+    <div class="wrap">
+      <h2>Partner with us</h2>
+      <p class="lead">We work with schools, companies and organisations that want to bring digital skills to more people. Tell us who you are and what you have in mind.</p>
+      <a class="button button--navy" href="/contact/?need=partnership#message">Talk about a partnership</a>
+    </div>
+  </section>
+  <script src="../scripts/contact.ts"></script>
+</Base>

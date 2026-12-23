@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Photo from "../components/Photo.astro";
+import { objectives, team } from "../data/site";
+---
+<Base title="About us | Alloioo" description="Alloioo is a technology and digital skills company in Malawi. Our name comes from an old Greek verb: to change, to alter, to transform.">
+  <PageHeading title="Our name means change" lead="Alloioo comes from alloioō, an old Greek verb: to change, to alter, to transform. That is what we help people and businesses do." />
+
+  <section class="section">
+    <div class="wrap">
+      <img class="wordmark" src="/images/wordmark.svg" alt="Alloioō" width="1200" height="292" />
+      <div class="columns">
+        <h2>Company background</h2>
+        <div class="stack">
+          <p class="lead">Alloioo is a technology and digital skills company in Malawi. We work with learners taking their first steps on a computer, and with businesses that need a website, an app or a stronger brand.</p>
+          <p class="lead">We do both because they belong together. New tools only change things when people know how to use them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="split__half split__half--blue"><h2>Vision</h2><p class="lead">A Malawi where anyone can use technology to learn, work and build something of their own.</p></div>
+    <div class="split__half split__half--navy"><h2>Mission</h2><p class="lead">To teach practical digital skills, and to build software, websites and brands that help people and businesses grow.</p></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap columns">
+      <h2>Our objectives</h2>
+      <ul class="list">{objectives.map((o) => <li class="objective lead">{o}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="team">
+    <div class="wrap">
+      <h2>Meet the team</h2>
+      <ul class="team__people">
+        {team.map((p) => (
+          <li>
+            <Photo src={p.photo} alt={`Portrait of ${p.name}`} label="Photo: portrait" class="photo--portrait" />
+            <h3>{p.name}</h3>
+            <p>{p.role}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

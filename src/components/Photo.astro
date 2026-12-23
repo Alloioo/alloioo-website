@@ -1,0 +1,8 @@
+---
+// Shows the photo, or a labelled empty box until there is one.
+interface Props { src?: string; alt: string; label: string; class?: string }
+const { src, alt, label, class: extra } = Astro.props;
+---
+<div class:list={["photo", { "photo--empty": !src }, extra]}>
+  {src ? <img src={src} alt={alt} loading="lazy" /> : <span>{label}</span>}
+</div>

@@ -1,0 +1,31 @@
+---
+import { contact, pages } from "../data/site";
+import SocialLinks from "./SocialLinks.astro";
+const here = Astro.url.pathname.replace(/\/?$/, "/");
+const current = (href: string) => (here === href ? "page" : undefined);
+---
+<header class="header">
+  <div class="wrap header__row">
+    <a class="header__logo" href="/" aria-label="Alloioo, home"><img src="/images/logo.svg" alt="" width="142" height="48" /></a>
+
+    <nav class="nav" aria-label="Main">
+      {pages.map((p) => <a class="nav__link" href={p.href} aria-current={current(p.href)}>{p.name}</a>)}
+      <a class="button button--small" href="/contact/" aria-current={current("/contact/")}>Contact us</a>
+    </nav>
+
+    <details class="menu">
+      <summary class="menu__button"><span class="menu__open">Menu</span><span class="menu__close">Close</span></summary>
+      <nav class="menu__panel" aria-label="Main">
+        <div class="menu__links">
+          {pages.map((p) => <a href={p.href} aria-current={current(p.href)}>{p.name}</a>)}
+        </div>
+        <a class="button" href="/contact/">Contact us</a>
+        <div class="menu__contact">
+          <a href={`tel:${contact.phoneLink}`}>{contact.phone}</a>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </div>
+        <SocialLinks />
+      </nav>
+    </details>
+  </div>
+</header>

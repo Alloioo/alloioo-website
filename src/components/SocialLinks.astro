@@ -1,0 +1,6 @@
+---
+import { social } from "../data/site";
+---
+<ul class="social">
+  {social.map((s) => <li><a class="link link--navy" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+</ul>

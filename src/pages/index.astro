@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+---
+<Base title="Alloioo: learn tech, build brands, make it different" description="Alloioo teaches digital skills and builds websites, software and brands for people and businesses in Malawi.">
+  <section class="hero">
+    <img class="hero__mark" src="/images/mark-hero.svg" alt="" width="750" height="774" />
+    <div class="wrap">
+      <h1 class="display">Learn tech.<br />Build brands.<br />Make it different.</h1>
+      <p class="lead">Alloioo teaches digital skills and builds websites, software and brands for people and businesses in Malawi.</p>
+      <div class="hero__buttons">
+        <a class="button" href="/contact/">Contact us</a>
+        <a class="button button--outline" href="/services/">See our services</a>
+      </div>
+      <div class="hero__tag">
+        <p class="tag">Change. Alter. Transform.</p>
+        <SocialLinks />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap columns">
+      <h2>A technology company that teaches what it knows</h2>
+      <div class="stack">
+        <p class="lead">We are a Malawian team working in software, web and apps, AI and data, cybersecurity and digital skills. We build the tools our clients need, then train and mentor the people who will use them.</p>
+        <a class="link" href="/about/">Read about Alloioo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--joined">
+    <div class="wrap">
+      <h2 class="narrow">Every great transformation happens in three steps</h2>
+      <p class="lead steps__lead">We walk them with you, from your first click to your finished project.</p>
+      <ol class="steps">
+        <li class="step step--blue"><h3>Change.</h3><p>Learn new digital skills that open doors.</p></li>
+        <li class="step step--teal"><h3>Alter.</h3><p>Rework your brand, website and ideas.</p></li>
+        <li class="step step--amber"><h3>Transform.</h3><p>Grow into something new and earn from it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <div class="cards">
+        <article class="card">
+          <picture><source media="(min-width: 700px)" srcset="/images/pic-website.svg" width="576" height="320" /><img src="/images/pic-website-m.svg" alt="" width="350" height="220" loading="lazy" /></picture>
+          <h3>Build with us</h3>
+          <p>Websites, software and technology solutions for your business.</p>
+          <a class="link" href="/services/#build">See what we build</a>
+        </article>
+        <article class="card">
+          <picture><source media="(min-width: 700px)" srcset="/images/pic-learning.svg" width="576" height="320" /><img src="/images/pic-learning-m.svg" alt="" width="350" height="220" loading="lazy" /></picture>
+          <h3>Learn with us</h3>
+          <p>Digital, communication and soft skills, with mentorship along the way.</p>
+          <a class="link" href="/services/#learn">See what we teach</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>

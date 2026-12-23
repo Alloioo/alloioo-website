@@ -1,0 +1,39 @@
+---
+import { contact, pages, social } from "../data/site";
+interface Props { cta: boolean }
+const { cta } = Astro.props;
+const year = Math.max(2026, new Date().getFullYear());
+---
+<footer class="footer">
+  {cta && (
+    <section class="cta">
+      <picture class="cta__mark">
+        <source media="(min-width: 900px)" srcset="/images/mark-cta.svg" />
+        <img src="/images/mark-cta-m.svg" alt="" loading="lazy" />
+      </picture>
+      <div class="wrap">
+        <h2>Ready to make it different?</h2>
+        <p class="lead">Tell us what you want to learn or build. Call or message us on WhatsApp and we will take it from there.</p>
+        <a class="button button--amber" href="/contact/">Contact us</a>
+      </div>
+    </section>
+  )}
+  <div class="footer__line">
+    <div class="wrap footer__links">
+      <a class="footer__logo" href="/" aria-label="Alloioo, home"><img src="/images/logo-white.svg" alt="" width="218" height="72" loading="lazy" /></a>
+      <ul>
+        {[...pages, { name: "Contact us", href: "/contact/" }].map((p) => <li><a href={p.href}>{p.name}</a></li>)}
+      </ul>
+      <ul>
+        <li><a href={`tel:${contact.phoneLink}`}>{contact.phone}</a></li>
+        <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <li>{contact.location}</li>
+      </ul>
+      <ul>
+        {social.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <p class="wrap footer__copy">© {year} Alloioo</p>
+  <div class="strip" aria-hidden="true"><i></i><i></i><i></i></div>
+</footer>

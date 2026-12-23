@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Photo from "../components/Photo.astro";
+import { events, galleryPhotos, projects } from "../data/site";
+---
+<Base title="Resources | Alloioo" description="Projects Alloioo has finished, photos from our classes, and events you can come to.">
+  <PageHeading title="See our work and join in" lead="Projects we have finished, photos from our classes, and events you can come to.">
+    <nav class="jump" aria-label="On this page">
+      <a class="link" href="#projects">Projects</a><a class="link" href="#gallery">Gallery</a><a class="link" href="#events">Events</a>
+    </nav>
+  </PageHeading>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <article class="featured">
+        <picture><source media="(min-width: 700px)" srcset="/images/pic-brand.svg" width="720" height="460" /><img src="/images/pic-brand-m.svg" alt="Alloioo business cards, front and back" width="350" height="260" /></picture>
+        <div><h3>The Alloioo brand</h3><p>A logo, colour palette, business card and social media artwork that work together everywhere the name appears.</p></div>
+      </article>
+      <div class="projects">
+        {projects.map((p) => (
+          <article>
+            <Photo src={p.photo} alt={p.name} label="Photo: project" />
+            <h3>{p.name}</h3>
+            <p>{p.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="gallery">
+    <div class="wrap">
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <picture class="gallery__wide"><source media="(min-width: 700px)" srcset="/images/gallery-banner.svg" width="588" height="320" /><img src="/images/gallery-banner-m.svg" alt="Alloioo banner: Learn tech. Build brands. Make it different." width="350" height="230" loading="lazy" /></picture>
+        <picture><source media="(min-width: 700px)" srcset="/images/gallery-icon.svg" width="282" height="320" /><img src="/images/gallery-icon-m.svg" alt="The Alloioo app icon" width="168" height="168" loading="lazy" /></picture>
+        <picture><source media="(min-width: 700px)" srcset="/images/gallery-profile.svg" width="282" height="320" /><img src="/images/gallery-profile-m.svg" alt="The Alloioo A mark on teal" width="168" height="168" loading="lazy" /></picture>
+        {galleryPhotos.map((g) => <Photo src={g.photo} alt={g.alt ?? g.label} label={`Photo: ${g.label}`} class={g.wide ? "gallery__wide" : "gallery__photo"} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="events">
+    <div class="wrap columns">
+      <div class="stack stack--tight">
+        <h2>Events</h2>
+        <p>Want to know about the next one? Send us a message and we will add you to the list.</p>
+        <a class="button events__button" href="/contact/">Contact us</a>
+      </div>
+      <ul class="list">
+        {events.map((e) => <li class="event"><p class="event__date">{e.date}</p><div><h3>{e.name}</h3><p>{e.details}</p></div></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
