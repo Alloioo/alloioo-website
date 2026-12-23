@@ -10,14 +10,21 @@ export const contact = {
 };
 
 // Paste the full page addresses here. A link stays off the site while it is empty.
-const facebook = "";
-const youtube = "";
+const facebook = "https://www.facebook.com/profile.php?id=61596347282289";
+const youtube = "https://www.youtube.com/@Alloioo-p2d";
 
 export const social = [
   { name: "Facebook", url: facebook },
   { name: "YouTube", url: youtube },
   { name: "WhatsApp", url: `https://wa.me/${contact.whatsapp}` },
 ].filter((s) => s.url);
+
+// The video on the home page.
+export const video = {
+  title: "Meet Alloioo",
+  url: "https://www.youtube.com/shorts/s9Ser_HClDY",
+  channel: youtube,
+};
 
 export const pages = [
   { name: "Home", href: "/" },

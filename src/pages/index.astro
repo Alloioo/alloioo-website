@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import SocialLinks from "../components/SocialLinks.astro";
+import { video } from "../data/site";
 ---
 <Base title="Alloioo: learn tech, build brands, make it different" description="Alloioo teaches digital skills and builds websites, software and brands for people and businesses in Malawi.">
   <section class="hero">
@@ -58,6 +59,24 @@ import SocialLinks from "../components/SocialLinks.astro";
           <a class="link" href="/services/#learn">See what we teach</a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="video">
+    <div class="wrap video">
+      <div class="stack">
+        <h2>{video.title}</h2>
+        <p class="lead">Watch our short video, then subscribe on YouTube to see what we make next.</p>
+        <div class="video__buttons">
+          <a class="button" href={video.url} target="_blank" rel="noopener">Watch the video</a>
+          <a class="button button--outline" href={video.channel} target="_blank" rel="noopener">See our channel</a>
+        </div>
+      </div>
+      <a class="video__poster" href={video.url} target="_blank" rel="noopener" aria-label={`Play the video: ${video.title}`}>
+        <img src="/images/logo.svg" alt="" width="142" height="48" loading="lazy" />
+        <span class="tag">Change. Alter. Transform.</span>
+        <span class="video__play" aria-hidden="true"></span>
+      </a>
     </div>
   </section>
 </Base>

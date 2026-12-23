@@ -24,7 +24,7 @@ Open http://localhost:4321. `npm run build` makes the finished site in `dist/`.
 
 ## Before going live
 
-- [ ] Facebook and YouTube addresses (the links stay hidden until these are filled in)
+- [ ] Check that the Facebook page opens for people who are signed out
 - [ ] Team names, roles and portraits
 - [ ] Two projects, three gallery photos and the events
 - [ ] The map on the contact page, once the street address is confirmed

@@ -198,6 +198,20 @@ h3 { font: var(--h3); letter-spacing: -0.008em; }
   .card h3, .card .link { margin-top: 28px; }
 }
 
+.video { display: grid; justify-items: center; gap: 40px; }
+.video > .stack { width: 100%; justify-self: start; }
+.video__buttons { display: flex; flex-wrap: wrap; gap: 16px; }
+.video__poster {
+  position: relative; display: grid; align-content: center; justify-items: center; gap: 14px; width: 100%; max-width: 270px;
+  aspect-ratio: 9 / 16; overflow: hidden; border: 1px solid var(--line); border-radius: 24px;
+  background: #fff url("/images/mark-hero.svg") right bottom / 100% auto no-repeat; box-shadow: 0 24px 60px -24px rgb(11 31 77 / .35);
+}
+.video__poster img { width: 180px; }
+.video__play { display: grid; place-items: center; width: 72px; height: 72px; margin-top: 18px; border-radius: 50%; background: var(--amber); transition: transform .15s; }
+.video__play::before { content: ""; margin-left: 5px; border: solid transparent; border-width: 13px 0 13px 21px; border-left-color: var(--navy); }
+.video__poster:hover .video__play { transform: scale(1.08); }
+@media (min-width: 900px) { .video { grid-template-columns: 1fr 270px; align-items: center; padding-right: calc(var(--edge) + 8%); gap: 10%; } .video > .stack { max-width: 600px; } }
+
 /* About */
 .wordmark { width: 100%; margin-bottom: 32px; }
 .split { display: grid; color: #fff; }
