@@ -1,5 +1,8 @@
 // Everything on the site that changes often is in this file.
 // Photos go in public/images/, then write their path here, like "/images/team/jane.jpg".
+// Anything marked "hidden: true" stays off the site. Fill it in, then delete "hidden: true" to show it.
+
+const shown = <T extends { hidden?: boolean }>(items: T[]) => items.filter((item) => !item.hidden);
 
 export const contact = {
   phone: "+265 993 47 01 25",
@@ -7,6 +10,8 @@ export const contact = {
   whatsapp: "265993470125",
   email: "alloiootech@gmail.com",
   location: "Malawi",
+  // A picture of the map, like "/images/map.png". The map stays off the site while this is empty.
+  map: "",
 };
 
 // Paste the full page addresses here. A link stays off the site while it is empty.
@@ -33,37 +38,37 @@ export const pages = [
   { name: "Resources", href: "/resources/" },
 ];
 
-export interface Person { name: string; role: string; photo?: string }
-export const team: Person[] = [
+export interface Person { name: string; role: string; photo?: string; hidden?: boolean }
+export const team = shown<Person>([
   // TODO: real names, roles and portraits.
-  { name: "Full name", role: "Role" },
-  { name: "Full name", role: "Role" },
-  { name: "Full name", role: "Role" },
-  { name: "Full name", role: "Role" },
-];
+  { name: "Full name", role: "Role", hidden: true },
+  { name: "Full name", role: "Role", hidden: true },
+  { name: "Full name", role: "Role", hidden: true },
+  { name: "Full name", role: "Role", hidden: true },
+]);
 
-export interface Project { name: string; summary: string; photo?: string }
-export const projects: Project[] = [
+export interface Project { name: string; summary: string; photo?: string; hidden?: boolean }
+export const projects = shown<Project>([
   // TODO: real projects.
-  { name: "Project name", summary: "One line on what we made and who it was for." },
-  { name: "Project name", summary: "One line on what we made and who it was for." },
-];
+  { name: "Project name", summary: "One line on what we made and who it was for.", hidden: true },
+  { name: "Project name", summary: "One line on what we made and who it was for.", hidden: true },
+]);
 
-export interface GalleryPhoto { label: string; photo?: string; alt?: string; wide?: boolean }
-export const galleryPhotos: GalleryPhoto[] = [
+export interface GalleryPhoto { label: string; photo?: string; alt?: string; wide?: boolean; hidden?: boolean }
+export const galleryPhotos = shown<GalleryPhoto>([
   // TODO: real photos. "alt" describes the picture for people who can't see it.
-  { label: "mentorship" },
-  { label: "class in session", wide: true },
-  { label: "event" },
-];
+  { label: "mentorship", hidden: true },
+  { label: "class in session", wide: true, hidden: true },
+  { label: "event", hidden: true },
+]);
 
-export interface AlloiooEvent { date: string; name: string; details: string }
-export const events: AlloiooEvent[] = [
+export interface AlloiooEvent { date: string; name: string; details: string; hidden?: boolean }
+export const events = shown<AlloiooEvent>([
   // TODO: real events.
-  { date: "Day and month", name: "Event name", details: "Time and place" },
-  { date: "Day and month", name: "Event name", details: "Time and place" },
-  { date: "Day and month", name: "Event name", details: "Time and place" },
-];
+  { date: "Day and month", name: "Event name", details: "Time and place", hidden: true },
+  { date: "Day and month", name: "Event name", details: "Time and place", hidden: true },
+  { date: "Day and month", name: "Event name", details: "Time and place", hidden: true },
+]);
 
 export const objectives = [
   "Give people digital skills they can use at work straight away.",

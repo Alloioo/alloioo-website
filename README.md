@@ -22,12 +22,14 @@ Open http://localhost:4321. `npm run build` makes the finished site in `dist/`.
 | Colours, type and spacing | `src/styles/global.css` |
 | Photos | add them to `public/images/`, then write the path in `src/data/site.ts` |
 
-## Before going live
+## Hidden until ready
+
+These are off the site for now. In `src/data/site.ts`, fill in each one and delete `hidden: true` to show it.
 
 - [ ] Check that the Facebook page opens for people who are signed out
 - [ ] Team names, roles and portraits
 - [ ] Two projects, three gallery photos and the events
-- [ ] The map on the contact page, once the street address is confirmed
+- [ ] The map on the contact page: add a picture of the map and write its path in `contact.map`
 
 ## How the contact form works
 

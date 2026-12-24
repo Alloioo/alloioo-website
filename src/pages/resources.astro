@@ -3,9 +3,14 @@ import Base from "../layouts/Base.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Photo from "../components/Photo.astro";
 import { events, galleryPhotos, projects } from "../data/site";
+
+const hasClassPhotos = galleryPhotos.length > 0;
+const intro = hasClassPhotos
+  ? "Projects we have finished, photos from our classes, and events you can come to."
+  : "See what we have made so far, and ask us about our next event.";
 ---
-<Base title="Resources | Alloioo" description="Projects Alloioo has finished, photos from our classes, and events you can come to.">
-  <PageHeading title="See our work and join in" lead="Projects we have finished, photos from our classes, and events you can come to.">
+<Base title="Resources | Alloioo" description={intro}>
+  <PageHeading title="See our work and join in" lead={intro}>
     <nav class="jump" aria-label="On this page">
       <a class="link" href="#projects">Projects</a><a class="link" href="#gallery">Gallery</a><a class="link" href="#events">Events</a>
     </nav>
@@ -18,7 +23,7 @@ import { events, galleryPhotos, projects } from "../data/site";
         <picture><source media="(min-width: 700px)" srcset="/images/pic-brand.svg" width="720" height="460" /><img src="/images/pic-brand-m.svg" alt="Alloioo business cards, front and back" width="350" height="260" /></picture>
         <div><h3>The Alloioo brand</h3><p>A logo, colour palette, business card and social media artwork that work together everywhere the name appears.</p></div>
       </article>
-      <div class="projects">
+      {projects.length > 0 && <div class="projects">
         {projects.map((p) => (
           <article>
             <Photo src={p.photo} alt={p.name} label="Photo: project" />
@@ -26,7 +31,7 @@ import { events, galleryPhotos, projects } from "../data/site";
             <p>{p.summary}</p>
           </article>
         ))}
-      </div>
+      </div>}
     </div>
   </section>
 
@@ -49,9 +54,9 @@ import { events, galleryPhotos, projects } from "../data/site";
         <p>Want to know about the next one? Send us a message and we will add you to the list.</p>
         <a class="button events__button" href="/contact/">Contact us</a>
       </div>
-      <ul class="list">
+      {events.length > 0 && <ul class="list">
         {events.map((e) => <li class="event"><p class="event__date">{e.date}</p><div><h3>{e.name}</h3><p>{e.details}</p></div></li>)}
-      </ul>
+      </ul>}
     </div>
   </section>
 </Base>

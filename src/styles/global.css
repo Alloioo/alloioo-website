@@ -295,7 +295,8 @@ h3 { font: var(--h3); letter-spacing: -0.008em; }
 
 /* Contact */
 .contact { padding-block: 56px 64px; }
-.contact__row { display: grid; gap: 56px; margin-bottom: 56px; }
+.contact__row { display: grid; gap: 56px; }
+.contact__row + .wrap { margin-top: 56px; }
 .form { display: grid; justify-items: start; gap: 24px; scroll-margin-top: 24px; }
 .field { display: grid; gap: 8px; width: 100%; color: var(--navy); }
 .field label { font: var(--label); }
@@ -321,7 +322,8 @@ h3 { font: var(--h3); letter-spacing: -0.008em; }
 .partner .lead { max-width: 760px; margin-block: 28px; }
 @media (min-width: 900px) {
   .contact { padding-block: clamp(80px, 7.22vw, 104px) var(--section); }
-  .contact__row { grid-template-columns: 640fr 440fr; gap: 10%; margin-bottom: 104px; }
+  .contact__row { grid-template-columns: 640fr 440fr; gap: 10%; }
+  .contact__row + .wrap { margin-top: 104px; }
   .partner { padding-block: 96px; }
 }
 

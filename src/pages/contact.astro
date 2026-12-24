@@ -37,7 +37,7 @@ import { contact, needs } from "../data/site";
         <div class="details__social"><p>Social media</p><SocialLinks /></div>
       </div>
     </div>
-    <div class="wrap"><Photo alt="Map" label="Map goes here" class="photo--map" /></div>
+    {contact.map && <div class="wrap"><Photo src={contact.map} alt="Map showing where to find Alloioo" label="Map" class="photo--map" /></div>}
   </section>
 
   <section class="partner">
