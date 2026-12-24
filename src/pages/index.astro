@@ -72,8 +72,8 @@ import { video } from "../data/site";
           <a class="button button--outline" href={video.channel} target="_blank" rel="noopener">See our channel</a>
         </div>
       </div>
-      <a class="video__poster" href={video.url} target="_blank" rel="noopener" aria-label={`Play the video: ${video.title}`}>
-        <img src="/images/logo.svg" alt="" width="142" height="48" loading="lazy" />
+      <a class="video__poster" href={video.url} target="_blank" rel="noopener">
+        <img src="/images/logo.svg" alt={`Play the video: ${video.title}.`} width="142" height="48" loading="lazy" />
         <span class="tag">Change. Alter. Transform.</span>
         <span class="video__play" aria-hidden="true"></span>
       </a>

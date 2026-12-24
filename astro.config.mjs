@@ -1,9 +1,8 @@
 import { defineConfig } from "astro/config";
 
-// The public address, used for search engines and link previews.
-// Vercel fills this in by itself. Anywhere else, set SITE_URL when building.
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const site = process.env.SITE_URL ?? (vercelHost ? `https://${vercelHost}` : undefined);
+// The site's main address, used for search engines, the sitemap and link previews.
+// Change it here when Alloioo gets its own domain.
+const site = process.env.SITE_URL ?? "https://alloioo.vercel.app";
 
 export default defineConfig({
   site,

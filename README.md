@@ -37,4 +37,6 @@ The site has no server. "Send message" opens WhatsApp with the message already w
 
 ## Publish
 
-On [Vercel](https://vercel.com), import the repository and accept the defaults. `vercel.json` adds the security headers. On another host, set `SITE_URL` to the site's address when building, and add the same headers there.
+On [Vercel](https://vercel.com), import the repository and accept the defaults. `vercel.json` adds the security headers. On another host, add the same headers there.
+
+The site's main address is set in `astro.config.mjs`. Change it there when Alloioo gets its own domain.
